@@ -2,6 +2,14 @@
 
 let currentTrace = null;
 
+// Framework metadata
+const frameworkMeta = {
+    langchain: { emoji: '🟦', name: 'LangChain', color: '#3b82f6' },
+    crewai: { emoji: '🟩', name: 'CrewAI', color: '#10b981' },
+    autogen: { emoji: '🟧', name: 'AutoGen', color: '#f97316' },
+    multi: { emoji: '🟣', name: 'Multi-Framework', color: '#a855f7' }
+};
+
 async function loadTrace() {
     try {
         const response = await fetch(`/api/trace/${TRACE_ID}`);
@@ -15,6 +23,7 @@ async function loadTrace() {
         }
         
         renderTraceMetadata();
+        renderFrameworkContext();
         renderExecutionGraph();
         renderSpanList();
         
@@ -31,7 +40,10 @@ function renderTraceMetadata() {
     
     const metadata = currentTrace.metadata || {};
     const firstSpan = currentTrace.spans[0] || {};
-    const lastSpan = currentTrace.spans[currentTrace.spans.length - 1] || {};
+    const framework = metadata.framework || firstSpan.framework;
+    const frameworkBadge = framework 
+        ? `<span class="framework-badge ${framework}">${frameworkMeta[framework]?.emoji || '⚪'} ${frameworkMeta[framework]?.name || framework}</span>`
+        : '';
     
     document.getElementById('trace-metadata').innerHTML = `
         <div class="metadata-grid">
@@ -61,14 +73,81 @@ function renderTraceMetadata() {
                 <div class="metadata-value">${metadata.agent_id}</div>
             </div>
             ` : ''}
-            ${metadata.framework ? `
+            ${framework ? `
             <div class="metadata-item">
                 <div class="metadata-label">Framework</div>
-                <div class="metadata-value">${metadata.framework}</div>
+                <div class="metadata-value">${frameworkBadge}</div>
             </div>
             ` : ''}
         </div>
     `;
+}
+
+function renderFrameworkContext() {
+    const metadata = currentTrace.metadata || {};
+    const firstSpan = currentTrace.spans[0] || {};
+    const framework = metadata.framework || firstSpan.framework;
+    
+    if (!framework || framework === 'unknown') return;
+    
+    // Show framework context section
+    document.getElementById('framework-context').style.display = 'block';
+    
+    const frameworkSpans = currentTrace.spans.filter(s => s.framework === framework);
+    const meta = frameworkMeta[framework] || { emoji: '⚪', name: framework };
+    
+    // Framework-specific insights
+    let contextHtml = `
+        <h3>${meta.emoji} ${meta.name} Context</h3>
+        <div class="insight-metric">
+            <div class="insight-metric-label">Framework Spans</div>
+            <div class="insight-metric-value">${frameworkSpans.length} / ${currentTrace.spans.length}</div>
+        </div>
+        <div class="insight-metric">
+            <div class="insight-metric-label">Average Span Duration</div>
+            <div class="insight-metric-value">
+                ${(frameworkSpans.reduce((sum, s) => sum + (s.duration_ms || 0), 0) / frameworkSpans.length).toFixed(0)}ms
+            </div>
+        </div>
+    `;
+    
+    // Count span types
+    const spanTypes = {};
+    frameworkSpans.forEach(span => {
+        spanTypes[span.span_type] = (spanTypes[span.span_type] || 0) + 1;
+    });
+    
+    if (Object.keys(spanTypes).length > 0) {
+        contextHtml += `
+            <div class="insight-metric">
+                <div class="insight-metric-label">Span Types</div>
+                <div class="insight-metric-value">${Object.entries(spanTypes).map(([type, count]) => `${type}: ${count}`).join(', ')}</div>
+            </div>
+        `;
+    }
+    
+    // Adapter status
+    contextHtml += `
+        <div style="margin-top: 1rem;">
+            <div class="adapter-status active">
+                <span class="adapter-status-dot active"></span>
+                <span>${meta.name} Adapter Active</span>
+            </div>
+        </div>
+    `;
+    
+    // Framework version if available
+    const versionInfo = firstSpan.metadata?.framework_version;
+    if (versionInfo) {
+        contextHtml += `
+            <div class="insight-metric" style="margin-top: 1rem;">
+                <div class="insight-metric-label">Framework Version</div>
+                <div class="insight-metric-value">${versionInfo}</div>
+            </div>
+        `;
+    }
+    
+    document.getElementById('framework-details').innerHTML = contextHtml;
 }
 
 function renderExecutionGraph() {
@@ -78,20 +157,24 @@ function renderExecutionGraph() {
     const spanMap = new Map();
     currentTrace.spans.forEach(span => spanMap.set(span.span_id, span));
     
-    const rootSpans = currentTrace.spans.filter(s => !s.parent_span_id);
-    
     function renderSpanNode(span, depth = 0) {
         const indent = depth > 0 ? 'span-indent' : '';
         const statusClass = span.status === 'error' ? 'error' : 'success';
         const icon = span.status === 'error' ? '🔴' : '🟢';
         
+        // Framework indicator
+        const frameworkIndicator = span.framework && frameworkMeta[span.framework]
+            ? `<span class="framework-badge ${span.framework}" style="font-size: 0.75rem; padding: 0.15rem 0.5rem;">${frameworkMeta[span.framework].emoji}</span>`
+            : '';
+        
         return `
-            <div class="span-node ${statusClass} ${indent}" onclick="showSpanDetail('${span.span_id}')">
+            <div class="span-node ${statusClass} ${indent}" onclick="showSpanDetail('${span.span_id}')" style="${span.framework ? `border-left-color: ${frameworkMeta[span.framework]?.color || 'var(--border)'};` : ''}">
                 <div class="span-header">
                     <div>
                         <span>${icon}</span>
                         <span class="span-name">${span.name}</span>
                         <span class="span-type">(${span.span_type})</span>
+                        ${frameworkIndicator}
                     </div>
                     <div class="span-meta">
                         <span>⏱️ ${(span.duration_ms || 0).toFixed(0)}ms</span>
@@ -102,7 +185,7 @@ function renderExecutionGraph() {
         `;
     }
     
-    // Render all spans (simplified view - no nested rendering for MVP)
+    // Render all spans (simplified view - sorted by start time)
     graph.innerHTML = currentTrace.spans
         .sort((a, b) => new Date(a.start_time) - new Date(b.start_time))
         .map(span => renderSpanNode(span))
@@ -116,12 +199,17 @@ function renderSpanList() {
         .sort((a, b) => new Date(a.start_time) - new Date(b.start_time))
         .map(span => {
             const statusClass = span.status === 'error' ? 'error' : 'success';
+            const frameworkIndicator = span.framework && frameworkMeta[span.framework]
+                ? `<span class="framework-badge ${span.framework}" style="font-size: 0.75rem; padding: 0.15rem 0.5rem;">${frameworkMeta[span.framework].emoji}</span>`
+                : '';
+            
             return `
-                <div class="span-node ${statusClass}" onclick="showSpanDetail('${span.span_id}')">
+                <div class="span-node ${statusClass}" onclick="showSpanDetail('${span.span_id}')" style="${span.framework ? `border-left-color: ${frameworkMeta[span.framework]?.color || 'var(--border)'};` : ''}">
                     <div class="span-header">
                         <div>
                             <span class="span-name">${span.name}</span>
                             <span class="span-type">(${span.span_type})</span>
+                            ${frameworkIndicator}
                         </div>
                         <div class="span-meta">
                             <span>⏱️ ${(span.duration_ms || 0).toFixed(0)}ms</span>
@@ -140,6 +228,10 @@ function showSpanDetail(spanId) {
     
     const modal = document.getElementById('span-modal');
     const content = document.getElementById('span-detail-content');
+    
+    const frameworkBadge = span.framework && frameworkMeta[span.framework]
+        ? `<span class="framework-badge ${span.framework}">${frameworkMeta[span.framework].emoji} ${frameworkMeta[span.framework].name}</span>`
+        : '';
     
     const llmCallsHtml = span.llm_calls.length > 0 ? `
         <div class="detail-section">
@@ -162,11 +254,22 @@ function showSpanDetail(spanId) {
     ` : '';
     
     content.innerHTML = `
-        <h2>${span.name}</h2>
+        <h2>${span.name} ${frameworkBadge}</h2>
         <p><strong>Span ID:</strong> ${span.span_id}</p>
         <p><strong>Type:</strong> ${span.span_type}</p>
         <p><strong>Status:</strong> <span class="trace-status ${span.status}">${span.status}</span></p>
         <p><strong>Duration:</strong> ${(span.duration_ms || 0).toFixed(2)}ms</p>
+        
+        ${span.framework ? `
+        <div class="detail-section">
+            <h3>🔧 Framework Details</h3>
+            <div class="adapter-status active">
+                <span class="adapter-status-dot active"></span>
+                <span>${frameworkMeta[span.framework]?.name || span.framework} Adapter</span>
+            </div>
+            ${span.metadata?.framework_version ? `<p style="margin-top: 0.5rem;"><strong>Version:</strong> ${span.metadata.framework_version}</p>` : ''}
+        </div>
+        ` : ''}
         
         <div class="detail-section">
             <h3>📥 Inputs</h3>

@@ -10,8 +10,8 @@ import sys
 # Add src to path
 sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 
-from openclaw_observability import observe, trace, init_tracer, get_tracer
-from openclaw_observability.span import SpanType
+from agent_observability import observe, trace, init_tracer, get_tracer
+from agent_observability.span import SpanType
 
 
 # Initialize tracer
@@ -80,7 +80,7 @@ def process_customer_query(query: str, user_id: str) -> dict:
 
 def run_demo():
     """Run demo traces."""
-    print("🔍 OpenClaw Observability - Basic Example")
+    print("🔍 Agent Observability Kit - Basic Example")
     print("=" * 50)
     
     # Example 1: Successful trace

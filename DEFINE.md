@@ -1,4 +1,4 @@
-# DEFINE: OpenClaw Observability Toolkit
+# DEFINE: Agent Observability Kit
 
 **Discovery Source:** Discovery #10 - Observability Gap Analysis  
 **Created:** 2026-02-04  
@@ -65,7 +65,7 @@ Framework logs: ¯\_(ツ)_/¯
 
 ## 💡 SOLUTION
 
-### OpenClaw Observability Toolkit: Framework-Agnostic Agent Debugging
+### Agent Observability Kit: Framework-Agnostic Agent Debugging
 
 **Core Concept:** A universal observability layer that works with ANY agent framework, providing:
 1. **Visual execution traces** (like LangGraph Studio, but universal)
@@ -84,7 +84,7 @@ Framework logs: ¯\_(ツ)_/¯
 
 **Instrumentation Strategy:**
 ```python
-# openclaw-observability SDK (installed in any agent)
+# agent-observability-kit SDK (installed in any agent)
 from openclaw.observability import trace, observe
 
 @observe(span_type="agent_decision")
@@ -366,8 +366,8 @@ Click any node to see:
 
 ### Phase 1: Core Instrumentation (6 weeks)
 
-1. **openclaw-observability SDK**
-   - Python library (`pip install openclaw-observability`)
+1. **agent-observability-kit SDK**
+   - Python library (`pip install agent-observability-kit`)
    - TypeScript library (`npm install @openclaw/observability`)
    - Auto-instrumentation for OpenClaw agents (zero-config)
    - Manual instrumentation decorators (`@observe`, `@trace`)
@@ -450,7 +450,7 @@ Click any node to see:
 ## 🎯 SUCCESS METRICS
 
 ### Adoption Metrics (3 months)
-- **500** developers install openclaw-observability SDK
+- **500** developers install agent-observability-kit SDK
 - **50** production deployments use observability toolkit
 - **10,000** traces captured per day
 - **100** GitHub stars on SDK repo

@@ -20,13 +20,13 @@ except ImportError:
     print("⚠️  LangChain not installed. Run: pip install langchain openai")
     sys.exit(1)
 
-from openclaw_observability import init_tracer, trace
-from openclaw_observability.integrations import LangChainCallbackHandler
+from agent_observability import init_tracer, trace
+from agent_observability.integrations import LangChainCallbackHandler
 
 
 def run_langchain_example():
     """Example showing LangChain integration."""
-    print("🔍 OpenClaw Observability - LangChain Example")
+    print("🔍 Agent Observability Kit - LangChain Example")
     print("=" * 50)
     
     # Initialize observability

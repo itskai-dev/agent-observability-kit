@@ -1,4 +1,4 @@
-# ⚡ OpenClaw Observability - Quick Start Guide
+# ⚡ Agent Observability Kit - Quick Start Guide
 
 Get visual debugging for your AI agents in **5 minutes**.
 
@@ -44,7 +44,7 @@ python3 examples/basic_example.py
 
 **Output:**
 ```
-🔍 OpenClaw Observability - Basic Example
+🔍 Agent Observability Kit - Basic Example
 ==================================================
 ✅ Success: Thank you for your positive feedback!
 ❌ Error: User not found in database
@@ -68,7 +68,7 @@ python3 server/app.py
 
 **Output:**
 ```
-🔍 OpenClaw Observability Server
+🔍 Agent Observability Kit Server
 ==================================================
 📊 Dashboard: http://localhost:5000
 📁 Trace storage: ~/.openclaw/traces/
@@ -114,8 +114,8 @@ You'll see:
 ### Option 1: Decorator (easiest)
 
 ```python
-from openclaw_observability import observe, init_tracer
-from openclaw_observability.span import SpanType
+from agent_observability import observe, init_tracer
+from agent_observability.span import SpanType
 
 # Initialize once
 tracer = init_tracer(agent_id="my-agent")
@@ -137,7 +137,7 @@ def fetch_data(query):
 ### Option 2: Context Manager
 
 ```python
-from openclaw_observability import trace, get_tracer
+from agent_observability import trace, get_tracer
 
 tracer = get_tracer()
 
@@ -156,7 +156,7 @@ with trace("my_workflow"):
 ### Option 3: LangChain (automatic)
 
 ```python
-from openclaw_observability.integrations import LangChainCallbackHandler
+from agent_observability.integrations import LangChainCallbackHandler
 
 handler = LangChainCallbackHandler(agent_id="my-agent")
 
@@ -274,8 +274,8 @@ def risky_operation(input):
 ### Change Storage Location
 
 ```python
-from openclaw_observability import init_tracer
-from openclaw_observability.storage import FileStorage
+from agent_observability import init_tracer
+from agent_observability.storage import FileStorage
 
 storage = FileStorage(base_dir="/custom/path/traces")
 tracer = init_tracer(storage=storage)
@@ -310,7 +310,7 @@ else:
 cd projects/observability-toolkit
 
 # Re-import
-python3 -c "from openclaw_observability import init_tracer; print('OK')"
+python3 -c "from agent_observability import init_tracer; print('OK')"
 ```
 
 ### "LLM calls not showing"

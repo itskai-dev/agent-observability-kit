@@ -1,5 +1,5 @@
 """
-OpenClaw Observability Web Server
+Agent Observability Kit Web Server
 
 Simple Flask server for visualizing traces.
 """
@@ -11,7 +11,7 @@ import sys
 # Add src to path
 sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 
-from openclaw_observability.storage import FileStorage
+from agent_observability.storage import FileStorage
 
 
 app = Flask(__name__)
@@ -54,9 +54,9 @@ def serve_static(path):
 
 
 if __name__ == "__main__":
-    print("🔍 OpenClaw Observability Server")
+    print("🔍 Agent Observability Kit Server")
     print("=" * 50)
-    print("📊 Dashboard: http://localhost:5000")
+    print("📊 Dashboard: http://localhost:5001")
     print("📁 Trace storage:", storage.base_dir)
     print("=" * 50)
-    app.run(debug=True, port=5000)
+    app.run(debug=False, port=5001)

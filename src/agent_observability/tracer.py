@@ -24,10 +24,15 @@ _current_span: contextvars.ContextVar[Optional[Span]] = contextvars.ContextVar(
 class Tracer:
     """Main tracing interface."""
     
-    def __init__(self, storage: Optional[TraceStorage] = None, agent_id: Optional[str] = None):
+    def __init__(self, storage: Optional[TraceStorage] = None, agent_id: Optional[str] = None, auto_detect_frameworks: bool = True):
         self.storage = storage or FileStorage()
         self.agent_id = agent_id
         self.framework = None
+        self.adapter_registry = None
+        
+        # Auto-detect and install framework adapters
+        if auto_detect_frameworks:
+            self._install_adapters()
     
     def start_trace(self, name: str = "root", metadata: Optional[dict] = None) -> str:
         """Start a new trace."""
@@ -94,6 +99,29 @@ class Tracer:
             _current_trace_id.set(None)
             _current_span.set(None)
     
+    def _install_adapters(self):
+        """Auto-detect and install framework adapters."""
+        try:
+            from .adapters.registry import auto_detect_adapters
+            self.adapter_registry = auto_detect_adapters(tracer=self)
+            
+            # Update framework field if multiple frameworks detected
+            installed = self.adapter_registry.get_installed_frameworks()
+            if len(installed) > 1:
+                self.framework = "multi"  # Multiple frameworks
+            elif len(installed) == 1:
+                self.framework = installed[0]
+        except Exception as e:
+            # Silently fail if adapters can't be loaded
+            # (e.g., frameworks not installed)
+            pass
+    
+    def get_installed_frameworks(self) -> list[str]:
+        """Get list of installed framework adapters."""
+        if self.adapter_registry:
+            return self.adapter_registry.get_installed_frameworks()
+        return []
+    
     def add_llm_call(
         self,
         model: str,
@@ -121,10 +149,10 @@ class Tracer:
 _global_tracer: Optional[Tracer] = None
 
 
-def init_tracer(storage: Optional[TraceStorage] = None, agent_id: Optional[str] = None) -> Tracer:
-    """Initialize the global tracer."""
+def init_tracer(storage: Optional[TraceStorage] = None, agent_id: Optional[str] = None, auto_detect_frameworks: bool = True) -> Tracer:
+    """Initialize the global tracer with optional framework auto-detection."""
     global _global_tracer
-    _global_tracer = Tracer(storage=storage, agent_id=agent_id)
+    _global_tracer = Tracer(storage=storage, agent_id=agent_id, auto_detect_frameworks=auto_detect_frameworks)
     return _global_tracer
 
 

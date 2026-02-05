@@ -11,7 +11,7 @@ import json
 
 sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 
-from openclaw_observability import (
+from agent_observability import (
     Tracer, observe, trace, init_tracer,
     FileStorage, SpanType, SpanStatus
 )

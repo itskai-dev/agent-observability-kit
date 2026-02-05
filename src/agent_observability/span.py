@@ -17,6 +17,11 @@ class SpanType(str, Enum):
     FUNCTION = "function"
     ORCHESTRATION = "orchestration"
     DATA_PROCESSING = "data_processing"
+    # New framework-agnostic types
+    MULTI_AGENT_HANDOFF = "multi_agent_handoff"  # Agent A → Agent B
+    WORKFLOW_STEP = "workflow_step"              # Generic pipeline step
+    RETRIEVAL = "retrieval"                      # RAG/vector search
+    HUMAN_IN_LOOP = "human_in_loop"              # Human approval step
 
 
 class SpanStatus(str, Enum):

@@ -138,6 +138,17 @@ Every trace includes:
 
 ## 🎨 Visual Debugging UI
 
+### Multi-Framework Insights Dashboard ✨ NEW!
+
+The Phase 2 dashboard now includes:
+
+- **Framework Distribution** - Visual breakdown of traces by framework (🟦 🟩 🟧)
+- **Performance by Framework** - Average latency and success rate per framework
+- **Active Adapters** - Real-time status of detected frameworks
+- **Smart Filters** - One-click filtering by framework
+
+![Framework insights showing distribution and performance](docs/insights-screenshot.png)
+
 ### Dashboard
 ![Dashboard showing trace list with metrics](docs/dashboard-screenshot.png)
 
@@ -291,11 +302,13 @@ projects/observability-toolkit/
 
 ## 🚧 Roadmap
 
-### Phase 2: Multi-Framework UI Enhancements (2 weeks) ✅ IN PROGRESS
+### Phase 2: Multi-Framework UI Enhancements (2 weeks) ✅ COMPLETE
 - ✅ Framework badges in UI (🟦 LangChain, 🟩 CrewAI, 🟧 AutoGen)
-- Framework filters (show/hide by framework)
-- Framework-specific detail panels
-- Multi-framework insights dashboard
+- ✅ Framework filters (show/hide by framework)
+- ✅ Framework-specific detail panels
+- ✅ Multi-framework insights dashboard
+- ✅ Adapter status indicators
+- ✅ Framework-specific color coding in timeline
 
 ### Phase 3: Advanced Debugging (4 weeks)
 - Interactive debugging (pause/resume traces)

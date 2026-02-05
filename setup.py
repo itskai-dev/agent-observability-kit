@@ -4,14 +4,14 @@ with open("README.md", "r", encoding="utf-8") as fh:
     long_description = fh.read()
 
 setup(
-    name="openclaw-observability",
+    name="agent-observability-kit",
     version="0.1.0",
     author="Reflectt AI",
     author_email="team@reflectt.ai",
     description="Framework-agnostic observability toolkit for AI agents",
     long_description=long_description,
     long_description_content_type="text/markdown",
-    url="https://github.com/reflectt/openclaw-observability",
+    url="https://github.com/reflectt/agent-observability-kit",
     package_dir={"": "src"},
     packages=find_packages(where="src"),
     classifiers=[
@@ -36,7 +36,7 @@ setup(
     },
     entry_points={
         "console_scripts": [
-            "openclaw-observe=server.app:main",
+            "agent-observe=server.app:main",
         ],
     },
 )

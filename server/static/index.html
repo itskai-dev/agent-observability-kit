@@ -32,6 +32,39 @@
             </div>
         </div>
 
+        <!-- Framework Insights -->
+        <div class="section">
+            <h2>📊 Multi-Framework Insights</h2>
+            <div class="insights-grid" id="insights">
+                <div class="insight-card">
+                    <h3>Framework Distribution</h3>
+                    <div id="framework-distribution"></div>
+                </div>
+                
+                <div class="insight-card">
+                    <h3>Performance by Framework</h3>
+                    <div id="framework-performance"></div>
+                </div>
+                
+                <div class="insight-card">
+                    <h3>Active Adapters</h3>
+                    <div id="adapter-status"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Framework Filter -->
+        <div class="filter-bar">
+            <span class="filter-label">🔧 Filter by Framework:</span>
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-framework="all">All Traces</button>
+                <button class="filter-btn langchain" data-framework="langchain">🟦 LangChain</button>
+                <button class="filter-btn crewai" data-framework="crewai">🟩 CrewAI</button>
+                <button class="filter-btn autogen" data-framework="autogen">🟧 AutoGen</button>
+                <button class="filter-btn" data-framework="multi">🟣 Multi-Framework</button>
+            </div>
+        </div>
+
         <div class="section">
             <h2>Recent Traces</h2>
             <div class="trace-list" id="trace-list">

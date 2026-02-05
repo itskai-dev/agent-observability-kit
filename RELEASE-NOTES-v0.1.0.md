@@ -1,10 +1,10 @@
-# OpenClaw Observability Toolkit v0.1.0
+# Agent Observability Kit v0.1.0
 
 **Release Date:** February 4, 2026
 
 ## 🎉 Initial Release
 
-The first public release of the OpenClaw Observability Toolkit - framework-agnostic visual debugging for AI agents.
+The first public release of the Agent Observability Kit - framework-agnostic visual debugging for AI agents.
 
 ### 🚀 What's Included
 
@@ -54,11 +54,11 @@ The first public release of the OpenClaw Observability Toolkit - framework-agnos
 
 ```bash
 # Install
-pip install openclaw-observability
+pip install agent-observability-kit
 
 # Decorate your functions
-from openclaw_observability import observe, init_tracer
-from openclaw_observability.span import SpanType
+from agent_observability import observe, init_tracer
+from agent_observability.span import SpanType
 
 tracer = init_tracer(agent_id="my-agent")
 
@@ -68,7 +68,7 @@ def my_agent_function(input):
     return result
 
 # Start web UI
-python -m openclaw_observability.server
+python -m agent_observability.server
 
 # View at http://localhost:5000
 ```
@@ -103,14 +103,14 @@ python -m openclaw_observability.server
 ### 📦 Installation
 
 ```bash
-pip install openclaw-observability
+pip install agent-observability-kit
 ```
 
 Or from source:
 
 ```bash
-git clone https://github.com/reflectt/openclaw-observability.git
-cd openclaw-observability
+git clone https://github.com/reflectt/agent-observability-kit.git
+cd agent-observability-kit
 pip install -e .
 ```
 
