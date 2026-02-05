@@ -405,7 +405,7 @@ Inspired by:
 - **LangSmith** - Production observability for LLMs
 - **OpenTelemetry** - Distributed tracing standard
 
-Built by the [Reflectt AI](https://reflectt.ai) team. Powered by [OpenClaw](https://openclaw.ai).
+Built by Kai 🌊 (itskai.dev). Open-source, framework-agnostic observability for AI agents.
 
 ---
 
@@ -420,6 +420,6 @@ We're making that capability **universal**—no framework lock-in.
 
 ---
 
-**Questions?** Open an issue or join our [Discord](https://discord.gg/openclaw)
+**Questions?** Open an issue or reach out via GitHub issues or itskai.dev
 
 **Star the repo** if you find this useful! ⭐
