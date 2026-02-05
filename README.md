@@ -1,6 +1,6 @@
-# 🔍 OpenClaw Observability Toolkit
+# 🔍 Agent Observability Kit
 
-**The Open Agent Control Plane**
+**The Open Control Plane for AI Agents**
 
 > Framework-agnostic observability for AI agents—like LangGraph Studio, but works with ANY framework. Open-source alternative to Dynatrace, DataDog, and LangSmith.
 
@@ -47,7 +47,7 @@ As major vendors pivot observability from "insight" to "execution authority" (Dy
 5. **Open-source** - Apache 2.0 license, self-hosted, full control
 
 **Cost comparison (100 agents, 3 years):**
-- OpenClaw: ~$10K-$18K (infrastructure only)
+- Agent Observability Kit: ~$10K-$18K (infrastructure only)
 - Dynatrace: ~$300K-$900K (licensing + infrastructure)
 - DataDog: ~$240K-$720K (licensing + infrastructure)
 
@@ -56,14 +56,14 @@ As major vendors pivot observability from "insight" to "execution authority" (Dy
 ### Installation
 
 ```bash
-pip install openclaw-observability
+pip install agent-observability-kit
 ```
 
 ### Basic Usage (Framework-Agnostic)
 
 ```python
-from openclaw_observability import observe, trace, init_tracer
-from openclaw_observability.span import SpanType
+from agent_observability import observe, trace, init_tracer
+from agent_observability.span import SpanType
 
 # Initialize
 tracer = init_tracer(agent_id="my-agent")
@@ -83,7 +83,7 @@ with trace("my_agent_run"):
 ### LangChain Integration
 
 ```python
-from openclaw_observability.integrations import LangChainCallbackHandler
+from agent_observability.integrations import LangChainCallbackHandler
 
 # Add to your LangChain calls
 handler = LangChainCallbackHandler(agent_id="my-agent")
@@ -180,36 +180,74 @@ Click any node to see:
 ### LangChain
 
 ```python
-from openclaw_observability.integrations import LangChainCallbackHandler
+from agent_observability.integrations import LangChainCallbackHandler
 
 handler = LangChainCallbackHandler(agent_id="my-agent")
 chain.run(input="...", callbacks=[handler])
 ```
 
+### CrewAI ✨ NEW!
+
+```python
+from agent_observability import init_tracer
+
+# Auto-detects CrewAI!
+tracer = init_tracer(agent_id="my-crew")
+
+# Use CrewAI normally - automatically traced!
+crew.kickoff()
+```
+
+[→ Full CrewAI Integration Guide](docs/integrations/crewai.md)
+
+### AutoGen ✨ NEW!
+
+```python
+from agent_observability import init_tracer
+
+# Auto-detects AutoGen!
+tracer = init_tracer(agent_id="my-agents")
+
+# All agent messages automatically traced!
+user.initiate_chat(assistant, message="...")
+```
+
+[→ Full AutoGen Integration Guide](docs/integrations/autogen.md)
+
 ### OpenClaw Native
 
 ```python
-from openclaw_observability.integrations import openclaw_observe
+from agent_observability import observe
+from agent_observability.span import SpanType
 
-@openclaw_observe
+@observe(span_type=SpanType.AGENT_DECISION)
 def my_agent_function(input):
     return process(input)
 ```
 
-### CrewAI (Coming Soon)
+### Multi-Framework Support ✨ NEW!
 
 ```python
-# Automatic detection of CrewAI tasks
-from openclaw_observability.integrations import CrewAIInstrumentor
+from agent_observability import init_tracer
 
-CrewAIInstrumentor.install()
+# Auto-detects ALL frameworks!
+tracer = init_tracer(agent_id="hybrid-system")
+
+# LangChain, CrewAI, AutoGen - all in ONE trace!
+langchain_chain.run(...)  # Traced
+crew.kickoff(...)         # Traced
+user.initiate_chat(...)   # Traced
+
+# View unified trace at http://localhost:5000
 ```
+
+[→ Multi-Framework Example](examples/multi_framework_example.py)
 
 ## 📦 Project Structure
 
 ```
 projects/observability-toolkit/
-├── src/openclaw_observability/
+├── src/agent_observability/
 │   ├── tracer.py          # Core tracing SDK
 │   ├── storage.py         # Trace persistence
 │   ├── span.py            # Data structures
@@ -239,9 +277,10 @@ projects/observability-toolkit/
 
 **Framework Integrations:**
 - ✅ LangChain callback handler
+- ✅ CrewAI adapter (auto-detection)
+- ✅ AutoGen adapter (auto-detection)
 - ✅ OpenClaw native support
-- 🚧 CrewAI (coming next)
-- 🚧 AutoGen (coming next)
+- ✅ Multi-framework tracing (single trace, multiple frameworks)
 
 **Web UI:**
 - ✅ Trace list with filtering
@@ -252,7 +291,13 @@ projects/observability-toolkit/
 
 ## 🚧 Roadmap
 
-### Phase 2: Advanced Debugging (4 weeks)
+### Phase 2: Multi-Framework UI Enhancements (2 weeks) ✅ IN PROGRESS
+- ✅ Framework badges in UI (🟦 LangChain, 🟩 CrewAI, 🟧 AutoGen)
+- Framework filters (show/hide by framework)
+- Framework-specific detail panels
+- Multi-framework insights dashboard
+
+### Phase 3: Advanced Debugging (4 weeks)
 - Interactive debugging (pause/resume traces)
 - Trace comparison (before/after optimization)
 - AI-powered root cause analysis
