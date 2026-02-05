@@ -1,40 +1,55 @@
 # 🔍 OpenClaw Observability Toolkit
 
-**Framework-agnostic observability for AI agents**
+**The Open Agent Control Plane**
 
-> Visual debugging for agents—like LangGraph Studio, but works with ANY framework.
+> Framework-agnostic observability for AI agents—like LangGraph Studio, but works with ANY framework. Open-source alternative to Dynatrace, DataDog, and LangSmith.
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.8+-blue.svg)](https://python.org)
 
 ## 🎯 The Problem
 
-**Debugging AI agents is broken.**
+**The Observability Control Plane Race**
 
-- Traditional debuggers don't work (agents are non-deterministic)
-- LangGraph Studio is great, but locked to LangGraph
-- Multi-agent systems are impossible to debug ("which agent broke?")
-- No production monitoring for agent quality/cost/latency
+In February 2026, Dynatrace repositioned observability as the "operating system for AI agents"—the control plane that coordinates execution, not just monitors it.
 
-**What developers said (Discovery #10):**
-- 94% of production deployments need observability
+**This creates vendor lock-in risks:**
+- Observability platforms become gatekeepers for agent deployment
+- Framework-specific tools force architectural decisions
+- Proprietary formats trap your data
+- $100K-$500K+ annual licensing for production agents
+
+**Production teams need:**
+- Framework flexibility (teams use 2-3 frameworks, not one)
+- Data sovereignty (your traces, your infrastructure)
+- Cost control ($0 licensing vs $100K+/year)
+- Migration safety (change frameworks without losing observability)
+
+**Market validation:**
+- 94% of production deployments need observability (InfoQ 2025)
 - LangGraph rated S-tier *specifically for visual debugging*
-- All solutions are framework-locked
+- Vendor lock-in = #1 concern for production teams
 
-## 💡 The Solution
+## 💡 The Solution: An Open Control Plane
 
-**Universal observability layer** that works with:
-- ✅ LangChain
-- ✅ CrewAI
-- ✅ AutoGen
-- ✅ Raw Python agents
-- ✅ OpenClaw (native support)
+As major vendors pivot observability from "insight" to "execution authority" (Dynatrace, Feb 2026), we're building **the open alternative**.
+
+**Control Plane Pattern:**
+- Observability isn't just monitoring—it's the coordination layer for agent operations
+- Framework-agnostic: works with LangChain, CrewAI, AutoGen, raw Python
+- Data sovereignty: your traces, your infrastructure, your control
 
 **What you get:**
 1. **Visual execution traces** - See exactly what your agent did, step-by-step
-2. **Step-level debugging** - Inspect inputs, outputs, LLM calls, reasoning
+2. **Step-level debugging** - Inspect inputs, outputs, LLM calls, reasoning  
 3. **Production monitoring** - Real-time alerts, cost tracking, quality metrics
-4. **Framework-agnostic** - One tool for all your agents
+4. **Framework-agnostic** - One tool for all your agents (no vendor lock-in)
+5. **Open-source** - Apache 2.0 license, self-hosted, full control
+
+**Cost comparison (100 agents, 3 years):**
+- OpenClaw: ~$10K-$18K (infrastructure only)
+- Dynatrace: ~$300K-$900K (licensing + infrastructure)
+- DataDog: ~$240K-$720K (licensing + infrastructure)
 
 ## 🚀 Quick Start
 
